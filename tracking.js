@@ -1,51 +1,42 @@
 // tracking.js - Handles all analytics and cookie consent
 // This file is separate so it keeps our HTML clean and organized!
 
-// Our Google Analytics ID
-const GA_MEASUREMENT_ID = 'G-8XQ8RV05DJ';
-
 /**
  * Main function that runs all scripts based on consent status
  * consent_status can be: true (accepted), false (declined), or null (not decided yet)
  */
 function run_scripts(consent_status) {
-    // Set up Google Analytics data layer (this is where GA stores information)
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    
     if (consent_status === null) {
-        // User hasn't decided yet - show the banner
+        // User hasn't decided yet - show the banner and DON'T load GA4 yet
         document.getElementById('cookieBanner').style.display = 'block';
-        // Set consent to denied by default (privacy-first!)
-        gtag('consent', 'default', {
-            'analytics_storage': 'denied',
-            'ad_storage': 'denied'
-        });
-    } else if (consent_status === true) {
-        // User accepted - grant consent
-        gtag('consent', 'default', {
-            'analytics_storage': 'granted',
-            'ad_storage': 'denied'  // We still don't use ad cookies
-        });
-    } else {
-        // User declined - deny consent
-        gtag('consent', 'default', {
-            'analytics_storage': 'denied',
-            'ad_storage': 'denied'
-        });
+        console.log('No consent - showing banner, GA4 not loaded');
+        return;
     }
     
-    // Load Google Analytics script
+    // User has made a choice - load GA4 with their consent status
+    console.log('Loading GA4 with consent: ' + (consent_status ? 'granted' : 'denied'));
+    
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function(){dataLayer.push(arguments);}    
+    // Set consent based on user's choice
+    window.gtag('consent', 'default', {
+        'analytics_storage': consent_status ? 'granted' : 'denied',
+        'ad_storage': consent_status ? 'granted' : 'denied'
+    });
+    
+    // Initialize GA4
+    window.gtag('js', new Date());
+    window.gtag('config', 'G-8XQ8RV05DJ', {
+        'anonymize_ip': true
+    });
+    
+    // Load the GA4 script - it will process the queued commands above
     var script = document.createElement('script');
-    script.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_MEASUREMENT_ID;
+    script.src = 'https://www.googletagmanager.com/gtag/js?id=G-8XQ8RV05DJ';
     script.async = true;
     document.head.appendChild(script);
     
-    // Initialize GA4
-    gtag('js', new Date());
-    gtag('config', GA_MEASUREMENT_ID, {
-        'anonymize_ip': true  // Privacy-friendly: hides part of IP address
-    });
+    console.log('GA4 script added');
 }
 
 /**
@@ -79,29 +70,22 @@ function setCookie(name, value, days) {
 /**
  * Handles when user clicks Accept or Decline
  */
-function handleConsent(granted) {
+function handleConsent(preference) {
     // Save consent with today's date
     var today = new Date().toISOString().split('T')[0];
-    setCookie('consent_given', granted + '|' + today, 365);
+    setCookie('consent_given', preference + '|' + today, 365);
     
     // Hide banner
     document.getElementById('cookieBanner').style.display = 'none';
     
-    // Update GA4 consent
-    if (typeof gtag !== 'undefined') {
-        gtag('consent', 'update', {
-            'analytics_storage': granted ? 'granted' : 'denied'
-        });
-    }
+    console.log('Consent ' + (preference ? 'accepted' : 'declined'));
     
-    console.log('Consent ' + (granted ? 'accepted' : 'declined'));
+    // Now load GA4 with the user's consent choice
+    run_scripts(preference);
 }
 
-/**
- * Check for existing consent and run scripts
- * This runs when the page loads
- */
-function initTracking() {
+// Check for existing consent and run scripts when page loads
+(function() {
     var consentCookie = getCookie('consent_given');
     var consent_status = null;
     
@@ -116,11 +100,4 @@ function initTracking() {
     
     // Run all scripts with the consent status
     run_scripts(consent_status);
-}
-
-// Run when page loads
-if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initTracking);
-} else {
-    initTracking();
-}
+})();
