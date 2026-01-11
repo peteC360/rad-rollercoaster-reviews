@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<!-- DOCTYPE tells the browser this is an HTML5 document -->
+<html lang="en">
+<!-- The <html> tag is the root of our webpage. lang="en" tells browsers and screen readers this page is in English -->
+
+<head>
+    <!-- The <head> section contains information ABOUT the page, but doesn't show on the page itself -->
+    
+    <meta charset="UTF-8">
+    <!-- This tells the browser how to read special characters like emojis 🎢 -->
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- This makes the website look good on phones, tablets, and computers by adjusting to screen size -->
+    
+    <title>Rad Rollercoaster Reviews by Lizzie 🎢</title>
+    <!-- This text appears in the browser tab at the top -->
+    
+    <meta name="description" content="Lizzie's amazing theme park and rollercoaster reviews! Read about adventures at Legoland Windsor and Chessington World of Adventures.">
+    <!-- Search engines like Google use this description when showing your site in search results -->
+    
+    <!-- Skeleton CSS Framework - this is like a starter kit for making websites look good -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/skeleton/2.0.4/skeleton.min.css">
+    <!-- Normalize makes all browsers display things consistently -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css">
+    
+    <!-- Custom styles - we write our own CSS rules here to make the site unique -->
+    <style>
+        /* CSS (Cascading Style Sheets) controls how things LOOK on the page */
+        
+        /* This styles the entire body of the page */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            /* font-family chooses which style of letters to use */
+            line-height: 1.6;
+            /* line-height adds space between lines of text so it's easier to read */
+            color: #333;
+            /* color sets the text color (this is dark gray) */
+        }
+        
+        /* Hero section - this is the big, exciting image area at the top */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            /* linear-gradient creates a smooth color transition from purple-blue to purple */
+            color: white;
+            /* Makes the text white so it shows up on the purple background */
+            padding: 80px 20px;
+            /* padding adds space inside the element (80px top/bottom, 20px left/right) */
+            text-align: center;
+            /* text-align: center puts all text in the middle */
+            border-radius: 10px;
+            /* border-radius rounds the corners to make it look modern */
+            margin-bottom: 40px;
+            /* margin-bottom adds space below this section */
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            /* box-shadow creates a shadow effect to make it pop out */
+        }
+        
+        .hero h1 {
+            font-size: 3em;
+            /* em is a size unit. 3em means 3 times the normal text size */
+            margin-bottom: 10px;
+            /* Adds space below the heading */
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            /* text-shadow adds a shadow behind text to make it stand out */
+        }
+        
+        .hero p {
+            font-size: 1.3em;
+            margin-bottom: 0;
+        }
+        
+        /* Section styling - these are the different parts of our page */
+        .section {
+            margin: 40px 0;
+            /* Adds space above and below each section */
+            padding: 30px;
+            background-color: #f9f9f9;
+            /* A very light gray background */
+            border-radius: 8px;
+            /* Slightly rounded corners */
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            /* A subtle shadow */
+        }
+        
+        h2 {
+            color: #667eea;
+            /* Makes headings purple to match our theme */
+            border-bottom: 3px solid #764ba2;
+            /* Adds a line under the heading */
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        
+        /* Ranking cards - these are boxes for each theme park */
+        .ranking-card {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            border-left: 5px solid #667eea;
+            /* A thick colored line on the left side */
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+            /* transition makes changes happen smoothly over 0.3 seconds */
+        }
+        
+        .ranking-card:hover {
+            transform: translateY(-5px);
+            /* When you hover (move mouse over), the card lifts up 5px */
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            /* The shadow gets bigger when hovering */
+        }
+        
+        .rank-number {
+            font-size: 2em;
+            font-weight: bold;
+            color: #764ba2;
+            display: inline-block;
+            /* inline-block lets us style it but keep it in line with text */
+            margin-right: 15px;
+        }
+        
+        /* List styling for rides */
+        .rides-list {
+            list-style-type: none;
+            /* Removes the default bullet points */
+            padding-left: 0;
+        }
+        
+        .rides-list li {
+            padding: 10px;
+            margin: 8px 0;
+            background: white;
+            border-radius: 5px;
+            border-left: 3px solid #764ba2;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        
+        .rides-list li::before {
+            content: "🎢 ";
+            /* Adds a rollercoaster emoji before each ride */
+            margin-right: 8px;
+        }
+        
+        /* Top favorites styling */
+        .top-favorites {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            /* Pink to red gradient */
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin: 30px 0;
+        }
+        
+        .top-favorites h3 {
+            color: white;
+            border-bottom: 3px solid white;
+            padding-bottom: 10px;
+        }
+        
+        .favorite-item {
+            font-size: 1.5em;
+            padding: 15px;
+            margin: 10px 0;
+            background: rgba(255,255,255,0.2);
+            /* Semi-transparent white background */
+            border-radius: 5px;
+            text-align: center;
+        }
+        
+        /* To-visit list styling */
+        .to-visit-list {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            /* Light blue to pink gradient */
+            padding: 30px;
+            border-radius: 10px;
+        }
+        
+        .to-visit-list h2 {
+            color: #333;
+        }
+        
+        .visit-card {
+            background: white;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        /* Footer styling */
+        footer {
+            text-align: center;
+            padding: 30px;
+            margin-top: 50px;
+            background-color: #333;
+            color: white;
+            border-radius: 8px;
+        }
+        
+        /* Button styling */
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            margin: 10px 5px;
+            background-color: #667eea;
+            color: white;
+            text-decoration: none;
+            /* Removes the underline from links */
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+        }
+        
+        .btn:hover {
+            background-color: #764ba2;
+            /* Changes color when you hover over it */
+        }
+    </style>
+</head>
+
+<body>
+    <!-- The <body> contains everything that shows on the page -->
+    
+    <!-- Container class from Skeleton CSS keeps content centered and not too wide -->
+    <div class="container">
+        
+        <!-- HERO SECTION - The big welcome area at the top -->
+        <header class="hero">
+            <!-- The <header> tag is used for the top/introduction section -->
+            <h1>🎢 Rad Rollercoaster Reviews 🎢</h1>
+            <!-- <h1> is the biggest heading - there should only be one per page -->
+            <p>By Lizzie - Your Guide to Amazing Theme Park Adventures!</p>
+        </header>
+        
+        <!-- INTRODUCTION SECTION -->
+        <section class="section">
+            <!-- <section> groups related content together -->
+            <h2>Welcome to My Theme Park Reviews!</h2>
+            <!-- <h2> is a second-level heading, smaller than h1 -->
+            <p>
+                <!-- <p> is a paragraph tag - use it for blocks of text -->
+                Hello, I am Lizzie, and today I will be talking you through what theme parks I've been to 
+                and what rides are my favourite so far. Get ready to learn about some amazing rollercoasters 
+                and theme park attractions!
+            </p>
+        </section>
+        
+        <!-- RANKINGS SECTION - Shows which parks Lizzie likes best -->
+        <section class="section">
+            <h2>🏆 Theme Park Rankings</h2>
+            <p>Here are my rankings of the theme parks I've visited:</p>
+            
+            <!-- First place card -->
+            <div class="ranking-card">
+                <!-- <div> is a container that groups things together. It has no special meaning, just for organizing -->
+                <span class="rank-number">#1</span>
+                <!-- <span> is for small pieces of text you want to style differently -->
+                <h3 style="display: inline-block;">Legoland Windsor Resort</h3>
+                <!-- style="display: inline-block;" makes the h3 sit next to the rank number -->
+                <p>
+                    <strong>Why it's my favourite:</strong> Legoland is my favourite because of all of the amazing 
+                    rides in it! From the thrilling Dragon rollercoaster to the creative Miniland made entirely 
+                    from LEGO bricks, there's something magical around every corner.
+                </p>
+                <!-- <strong> makes text bold to emphasize it -->
+                <a href="legoland.html" class="btn">Read Full Legoland Review →</a>
+                <!-- <a> is an anchor tag - it creates a clickable link. href="" tells it where to go -->
+            </div>
+            
+            <!-- Second place card -->
+            <div class="ranking-card">
+                <span class="rank-number">#2</span>
+                <h3 style="display: inline-block;">Chessington World of Adventures</h3>
+                <p>
+                    <strong>Why it's awesome:</strong> Coming in close behind Legoland is Chessington World of Adventures! 
+                    With exciting rides like Mandrill Mayhem (a forward AND backwards rollercoaster!) and the 
+                    thrilling Vampire ride, Chessington offers non-stop adventure.
+                </p>
+                <a href="chessington.html" class="btn">Read Full Chessington Review →</a>
+            </div>
+        </section>
+        
+        <!-- TOP 3 ABSOLUTE FAVORITES -->
+        <div class="top-favorites">
+            <h3>⭐ My Top 3 Absolute Favourite Rides ⭐</h3>
+            <p>Out of all the rides at both parks, these are my ultimate favorites:</p>
+            <div class="favorite-item">🥇 The Dragon (Legoland) - Fast rollercoaster</div>
+            <div class="favorite-item">🥈 Vampire (Chessington) - Quick rollercoaster</div>
+            <div class="favorite-item">🥉 River Rafts (Chessington) - Get wet!!!</div>
+        </div>
+        
+        <!-- RIDES BY PARK SECTION -->
+        <section class="section">
+            <h2>🎪 All My Ride Experiences</h2>
+            
+            <h3>Legoland Windsor Rides:</h3>
+            <!-- <ul> creates an unordered (bulleted) list -->
+            <ul class="rides-list">
+                <!-- <li> is a list item - each one is a separate item in the list -->
+                <li><strong>The Dragon</strong> - Fast rollercoaster</li>
+                <li><strong>LEGO City Driving School</strong> - Drive your own car!</li>
+                <li><strong>Duplo Dino Coaster</strong> - Perfect for younger kids</li>
+                <li><strong>Miniland</strong> - All made from LEGO</li>
+                <li><strong>Haunted House</strong> - Twisty house party first</li>
+                <li><strong>Fairy Tale Brook</strong> - Fairytale place</li>
+                <li><strong>Coastguard HQ</strong> - Drive your own boat around a lake, squirters make you wet</li>
+                <li><strong>Duplo Airport</strong> - For the little ones</li>
+                <li><strong>Legoland Express</strong> - Train ride around the park</li>
+                <li><strong>Balloon School</strong> - Up and down yourself, for young kids</li>
+                <li><strong>Duplo Express</strong> - Another great one for little kids</li>
+                <li><strong>Destiny's Bounty</strong> - Based on LEGO Ninjago</li>
+                <li><strong>L-Drivers</strong> - Drive in LEGO City</li>
+                <li><strong>Aero Nomad</strong> - Flying adventure</li>
+                <li><strong>Dragon's Apprentice</strong> - Junior rollercoaster</li>
+                <li><strong>Duplo Playtown</strong> - Play area for young kids</li>
+                <li><strong>Desert Chase</strong> - Egyptian themed adventure</li>
+                <li><strong>Spinning Spider</strong> - Spin it yourself in a tub in a circle</li>
+                <li><strong>Thunder Blazer</strong> - Exciting ride</li>
+                <li><strong>Fire Academy</strong> - Squirting water race, for young kids</li>
+                <li><strong>Merlin's Challenge</strong> - Up and down circle rollercoaster</li>
+            </ul>
+            
+            <h3>Chessington World of Adventures Rides:</h3>
+            <ul class="rides-list">
+                <li><strong>Mandrill Mayhem</strong> - Forward/backwards rollercoaster</li>
+                <li><strong>Ostrich Stampede</strong> - Wild adventure</li>
+                <li><strong>Mamba Strike</strong> - Thrilling ride</li>
+                <li><strong>Croc Drop</strong> - Drop fast!</li>
+                <li><strong>Blue Barnacle</strong> - Ship ride</li>
+                <li><strong>Seastorm</strong> - Rough seas ahead</li>
+                <li><strong>Barrel Bail Out</strong> - Spinning round</li>
+                <li><strong>Trawler Trouble</strong> - Fishing boat fun</li>
+                <li><strong>Vampire</strong> - Quick rollercoaster</li>
+                <li><strong>Dragon's Fury</strong> - Twisty rollercoaster</li>
+                <li><strong>Tiger Rock</strong> - River rollercoaster</li>
+                <li><strong>Rattlesnake</strong> - For teenagers</li>
+                <li><strong>The Gruffalo River Ride Adventure</strong> - Based on the famous book</li>
+                <li><strong>Zufari</strong> - Safari adventure</li>
+                <li><strong>Tomb Blaster</strong> - Shooting adventure</li>
+                <li><strong>Room on the Broom</strong> - A magical journey</li>
+                <li><strong>Elmer's Flying Jumbos</strong> - Flying elephants</li>
+                <li><strong>Treetop Hoppers</strong> - For young kids, jump up and down</li>
+                <li><strong>Jungle Rangers</strong> - Jungle exploration</li>
+                <li><strong>River Rafts</strong> - Get wet!!!</li>
+                <li><strong>Sea Dragons</strong> - Water adventure</li>
+                <li><strong>Tiny Truckers</strong> - Driving for little ones</li>
+                <li><strong>Griffin's Galleon</strong> - Swinging ship</li>
+                <li><strong>Adventure Tree Carousel</strong> - Slow ride, merry-go-round for kids</li>
+                <li><strong>Canopy Capers</strong> - Tree climbing fun</li>
+                <li><strong>Dragon's Playhouse</strong> - Soft play for young kids</li>
+            </ul>
+        </section>
+        
+        <!-- TO-VISIT LIST SECTION -->
+        <section class="to-visit-list">
+            <h2>🗺️ Theme Parks I Want to Visit Next</h2>
+            <p>These are the theme parks on my adventure bucket list!</p>
+            
+            <div class="visit-card">
+                <h4>🏰 Alton Towers</h4>
+                <p>Home to some of the UK's most thrilling rollercoasters like The Smiler and Wicker Man!</p>
+            </div>
+            
+            <div class="visit-card">
+                <h4>🎡 Thorpe Park</h4>
+                <p>Known for extreme rides and rollercoasters for thrill-seekers!</p>
+            </div>
+            
+            <div class="visit-card">
+                <h4>🌍 Disneyland Paris</h4>
+                <p>The magical world of Disney with incredible themed lands and classic rides!</p>
+            </div>
+            
+            <div class="visit-card">
+                <h4>🎢 Europa-Park (Germany)</h4>
+                <p>Europe's biggest theme park with rides from different countries!</p>
+            </div>
+        </section>
+        
+        <!-- FOOTER - Information at the bottom of the page -->
+        <footer>
+            <!-- <footer> is used for content at the bottom of the page -->
+            <p>Thank you for reading my theme park reviews! 🎢</p>
+            <p>&copy; 2026 Rad Rollercoaster Reviews by Lizzie</p>
+            <!-- &copy; is a special code that creates the © copyright symbol -->
+            <p><em>Built with HTML, CSS, and lots of theme park fun!</em></p>
+            <!-- <em> makes text italic (emphasized) -->
+        </footer>
+        
+    </div>
+    
+    <!-- Cookie Consent Banner Styles -->
+    <style>
+        /* Styles for the cookie consent banner */
+        .cookie-banner {
+            position: fixed;
+            /* fixed means it stays in place even when you scroll */
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background-color: #333;
+            color: white;
+            padding: 20px;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.3);
+            z-index: 9999;
+            /* z-index controls what appears on top - higher numbers are on top */
+            display: none;
+            /* hidden by default, tracking.js will show it if needed */
+        }
+        
+        .cookie-banner-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            /* flexbox helps arrange items in a row */
+            align-items: center;
+            /* centers items vertically */
+            flex-wrap: wrap;
+            /* allows items to wrap on small screens */
+            gap: 20px;
+        }
+        
+        .cookie-banner-text {
+            flex: 1;
+            /* flex: 1 means this takes up available space */
+            min-width: 250px;
+        }
+        
+        .cookie-banner-buttons {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .cookie-btn {
+            padding: 10px 20px;
+            border: none;
+            /* removes default button border */
+            border-radius: 5px;
+            cursor: pointer;
+            /* changes mouse cursor to a hand pointer */
+            font-size: 1em;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        
+        .cookie-btn-accept {
+            background-color: #4CAF50;
+            /* green color for accept */
+            color: white;
+        }
+        
+        .cookie-btn-accept:hover {
+            background-color: #45a049;
+            /* darker green when hovering */
+        }
+        
+        .cookie-btn-decline {
+            background-color: #f44336;
+            /* red color for decline */
+            color: white;
+        }
+        
+        .cookie-btn-decline:hover {
+            background-color: #da190b;
+            /* darker red when hovering */
+        }
+    </style>
+    
+    <!-- Cookie Consent Banner HTML -->
+    <div id="cookieBanner" class="cookie-banner">
+        <!-- This is the banner that asks for cookie consent -->
+        <div class="cookie-banner-content">
+            <div class="cookie-banner-text">
+                <strong>🍪 Cookie Notice</strong>
+                <p style="margin: 5px 0;">
+                    We use cookies to understand how visitors use our site. 
+                    This helps us make the site better! You can accept or decline.
+                </p>
+            </div>
+            <div class="cookie-banner-buttons">
+                <button onclick="handleConsent(true)" class="cookie-btn cookie-btn-accept">
+                    Accept
+                </button>
+                <button onclick="handleConsent(false)" class="cookie-btn cookie-btn-decline">
+                    Decline
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Load tracking script - handles all analytics and cookie consent -->
+    <!-- We keep this in a separate file to keep our HTML clean and organized -->
+    <script src="tracking.js"></script>
+</body>
+</html>

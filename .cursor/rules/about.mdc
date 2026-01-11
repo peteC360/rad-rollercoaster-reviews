@@ -1,0 +1,19 @@
+---
+alwaysApply: true
+---
+we are building a static html website to be hosted on github pages. it is also teaching a ten year old how to write html, css, javascript. To assist this please over comment in the code what you are doing and call out why certain html elements are used.
+
+tools and files
+- hosting - github pages
+- source control - github
+- css - skeleton
+- analytics GA4 but with a custom loading function to make it cookie compliant
+- content.txt - contains the pre written content to use and expand on
+
+features we need on the site
+- home page with
+  - a big hero image
+  - summary and rankings area
+  - to visit list
+- one review page per theme park
+
